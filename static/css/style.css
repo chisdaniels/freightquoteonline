@@ -1,0 +1,235 @@
+/* =========================================================
+   FreightQuote Online – Custom Styles
+   ========================================================= */
+
+:root {
+  --fq-blue:      #0052cc;
+  --fq-blue-dark: #003d99;
+  --fq-orange:    #f59e0b;
+  --fq-light:     #f8fafc;
+  --fq-border:    #e2e8f0;
+  --fq-text:      #1e293b;
+  --fq-muted:     #64748b;
+}
+
+body {
+  color: var(--fq-text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: #fff;
+}
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.topbar {
+  background: var(--fq-blue-dark);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  padding: 6px 0;
+}
+.topbar-link {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.topbar-link:hover { color: #fff; }
+
+/* ── Navbar ──────────────────────────────────────────────── */
+.fq-navbar {
+  background: var(--fq-blue);
+  padding: 12px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.fq-brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+.brand-freight { color: #fff; }
+.brand-quote   { color: var(--fq-orange); }
+.brand-online  { color: #93c5fd; font-weight: 400; font-size: 1rem; }
+
+.fq-cta-btn {
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 6px 18px;
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+.fq-hero {
+  background: linear-gradient(135deg, var(--fq-blue) 0%, #1e40af 100%);
+  padding: 56px 0 64px;
+  color: #fff;
+}
+.hero-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: #bfdbfe;
+  margin-top: 12px;
+}
+.hero-trust { gap: 24px; }
+.trust-item { font-size: 0.88rem; color: #e0f2fe; display: flex; align-items: center; gap: 6px; }
+
+/* ── Quote Card ──────────────────────────────────────────── */
+.quote-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.18);
+  overflow: hidden;
+}
+.quote-card-header {
+  background: var(--fq-blue-dark);
+  color: #fff;
+  padding: 16px 24px;
+}
+.quote-card-body { padding: 24px; }
+
+.form-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fq-muted);
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+
+.accessorial-check {
+  background: var(--fq-light);
+  border: 1px solid var(--fq-border);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.accessorial-check:hover { border-color: var(--fq-blue); background: #eff6ff; }
+
+.fq-submit-btn {
+  background: var(--fq-blue);
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  letter-spacing: 0.02em;
+  transition: background 0.15s;
+}
+.fq-submit-btn:hover { background: var(--fq-blue-dark); }
+
+.help-link { color: var(--fq-muted); font-size: 0.85rem; }
+
+/* ── How It Works ────────────────────────────────────────── */
+.fq-how-it-works { background: var(--fq-light); }
+.section-title { font-size: 1.8rem; font-weight: 700; color: var(--fq-text); }
+.step-circle {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--fq-blue);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+}
+
+/* ── Carrier Logos ───────────────────────────────────────── */
+.letter-spacing { letter-spacing: 0.12em; }
+.carrier-pill {
+  background: #fff;
+  border: 1px solid var(--fq-border);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fq-text);
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+/* ── Results Header ──────────────────────────────────────── */
+.results-header {
+  background: var(--fq-blue);
+  color: #fff;
+}
+.results-meta { font-size: 0.85rem; color: #bfdbfe; }
+
+/* ── Filter Card ─────────────────────────────────────────── */
+.filter-card {
+  background: var(--fq-light);
+  border: 1px solid var(--fq-border);
+  border-radius: 10px;
+  padding: 20px;
+  position: sticky;
+  top: 16px;
+}
+.filter-title { font-weight: 700; color: var(--fq-text); margin-bottom: 16px; }
+.filter-label { font-size: 0.8rem; font-weight: 600; color: var(--fq-muted); display: block; margin-bottom: 4px; }
+
+/* ── Quote Result Card ───────────────────────────────────── */
+.quote-result-card {
+  background: #fff;
+  border: 1px solid var(--fq-border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.quote-result-card:hover {
+  box-shadow: 0 4px 16px rgba(0,82,204,.12);
+  border-color: var(--fq-blue);
+}
+.quote-result-card.selected {
+  border-color: #16a34a;
+  box-shadow: 0 4px 16px rgba(22,163,74,.15);
+}
+
+.carrier-name { font-size: 1rem; font-weight: 700; color: var(--fq-text); }
+
+.service-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.service-economy    { background: #f1f5f9; color: #475569; }
+.service-standard   { background: #dbeafe; color: #1d4ed8; }
+.service-guaranteed { background: #dcfce7; color: #15803d; }
+
+.transit-days  { font-size: 1.5rem; font-weight: 800; color: var(--fq-blue); }
+.transit-label { font-size: 0.75rem; color: var(--fq-muted); }
+.delivery-label { font-size: 0.75rem; color: var(--fq-muted); }
+.delivery-date  { font-size: 0.92rem; font-weight: 600; }
+
+.quote-price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--fq-text);
+}
+.savings-badge {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.accessorials-row { border-top: 1px solid var(--fq-border); padding-top: 10px; }
+.acc-tag {
+  font-size: 0.78rem;
+  color: var(--fq-muted);
+  margin-right: 12px;
+}
+
+.sort-select { font-size: 0.85rem; }
+
+/* ── Footer ──────────────────────────────────────────────── */
+.fq-footer {
+  background: #0f172a;
+  color: #94a3b8;
+  padding: 48px 0 24px;
+}
+.fq-brand-footer { font-size: 1.3rem; font-weight: 800; }
+.footer-heading  { color: #e2e8f0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.footer-link     { color: #94a3b8; text-decoration: none; line-height: 2; }
+.footer-link:hover { color: #fff; }
+.footer-divider  { border-color: #1e293b; margin: 24px 0 16px; }

@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="fq-hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5 mb-4 mb-lg-0">
+        <h1 class="hero-title">Instant LTL Freight Quotes</h1>
+        <p class="hero-sub">Compare rates from 50+ top carriers. Book in minutes. Ship with confidence.</p>
+        <div class="hero-trust d-flex gap-4 mt-4">
+          <div class="trust-item"><i class="bi bi-shield-check-fill text-warning"></i> Insured Shipments</div>
+          <div class="trust-item"><i class="bi bi-truck text-warning"></i> 50+ Carriers</div>
+          <div class="trust-item"><i class="bi bi-clock-fill text-warning"></i> Instant Quotes</div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <!-- Quote Form Card -->
+        <div class="quote-card">
+          <div class="quote-card-header">
+            <h4 class="mb-0"><i class="bi bi-box-seam me-2"></i>Get Your Free Quote</h4>
+          </div>
+          <div class="quote-card-body">
+
+            {% if errors %}
+            <div class="alert alert-danger">
+              <ul class="mb-0">
+                {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('quote') }}" id="quoteForm" novalidate>
+
+              <!-- Origin / Destination -->
+              <div class="form-section-label">Shipment Route</div>
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="origin_zip">Origin ZIP Code</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt-fill text-primary"></i></span>
+                    <input type="text" class="form-control" id="origin_zip" name="origin_zip"
+                           placeholder="e.g. 90210" maxlength="10"
+                           value="{{ form.origin_zip if form else '' }}" required />
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="dest_zip">Destination ZIP Code</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt text-danger"></i></span>
+                    <input type="text" class="form-control" id="dest_zip" name="dest_zip"
+                           placeholder="e.g. 10001" maxlength="10"
+                           value="{{ form.dest_zip if form else '' }}" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Freight Details -->
+              <div class="form-section-label">Freight Details</div>
+              <div class="row g-3 mb-3">
+                <div class="col-sm-4">
+                  <label class="form-label" for="weight">Weight (lbs)</label>
+                  <input type="number" class="form-control" id="weight" name="weight"
+                         placeholder="500" min="1" max="50000"
+                         value="{{ form.weight if form else '' }}" required />
+                </div>
+                <div class="col-sm-8">
+                  <label class="form-label">Dimensions (inches)</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" name="length" placeholder="L"
+                           min="1" max="636" value="{{ form.length if form else '' }}" required />
+                    <span class="input-group-text">×</span>
+                    <input type="number" class="form-control" name="width" placeholder="W"
+                           min="1" max="96" value="{{ form.width if form else '' }}" required />
+                    <span class="input-group-text">×</span>
+                    <input type="number" class="form-control" name="height" placeholder="H"
+                           min="1" max="96" value="{{ form.height if form else '' }}" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="freight_class">
+                    Freight Class
+                    <a href="#" class="help-link" data-bs-toggle="tooltip"
+                       title="Freight class (50–500) is determined by density, stowability, handling, and liability.">
+                      <i class="bi bi-question-circle"></i>
+                    </a>
+                  </label>
+                  <select class="form-select" id="freight_class" name="freight_class" required>
+                    <option value="">Select class…</option>
+                    {% for fc in ['50','55','60','65','70','77.5','85','92.5','100','110','125','150','175','200','250','300','400','500'] %}
+                    <option value="{{ fc }}" {{ 'selected' if form and form.freight_class == fc else '' }}>
+                      Class {{ fc }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="pickup_date">Pickup Date</label>
+                  <input type="date" class="form-control" id="pickup_date" name="pickup_date"
+                         value="{{ form.pickup_date if form else '' }}" required />
+                </div>
+              </div>
+
+              <!-- Accessorials -->
+              <div class="form-section-label">Accessorial Services <span class="text-muted fw-normal">(optional)</span></div>
+              <div class="row g-2 mb-4">
+                <div class="col-sm-4">
+                  <div class="form-check accessorial-check">
+                    <input class="form-check-input" type="checkbox" id="liftgate_pickup"
+                           name="liftgate_pickup" {{ 'checked' if form and form.get('liftgate_pickup') else '' }}>
+                    <label class="form-check-label" for="liftgate_pickup">
+                      <i class="bi bi-arrow-down-square me-1"></i>Liftgate Pickup
+                    </label>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-check accessorial-check">
+                    <input class="form-check-input" type="checkbox" id="liftgate_delivery"
+                           name="liftgate_delivery" {{ 'checked' if form and form.get('liftgate_delivery') else '' }}>
+                    <label class="form-check-label" for="liftgate_delivery">
+                      <i class="bi bi-arrow-up-square me-1"></i>Liftgate Delivery
+                    </label>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-check accessorial-check">
+                    <input class="form-check-input" type="checkbox" id="residential_delivery"
+                           name="residential_delivery" {{ 'checked' if form and form.get('residential_delivery') else '' }}>
+                    <label class="form-check-label" for="residential_delivery">
+                      <i class="bi bi-house me-1"></i>Residential Delivery
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary fq-submit-btn w-100">
+                <i class="bi bi-search me-2"></i>Search Freight Rates
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="fq-how-it-works py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">How It Works</h2>
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="step-circle">1</div>
+        <h5 class="mt-3">Enter Shipment Details</h5>
+        <p class="text-muted">Tell us your origin, destination, weight, dimensions, and freight class.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="step-circle">2</div>
+        <h5 class="mt-3">Compare Carrier Rates</h5>
+        <p class="text-muted">Instantly see rates and transit times from 50+ top carriers side by side.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="step-circle">3</div>
+        <h5 class="mt-3">Book &amp; Ship</h5>
+        <p class="text-muted">Choose your rate, book online, and print your Bill of Lading in seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Carrier Logos -->
+<section class="fq-carriers py-4 bg-light">
+  <div class="container text-center">
+    <p class="text-muted small mb-3 text-uppercase letter-spacing">Trusted Carrier Network</p>
+    <div class="carrier-logos d-flex flex-wrap justify-content-center align-items-center gap-4">
+      {% for carrier in ['ABF Freight','XPO Logistics','Old Dominion','Estes Express','FedEx Freight','UPS Freight','Yellow','Saia LTL'] %}
+      <span class="carrier-pill">{{ carrier }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Set default pickup date to tomorrow
+  const pickup = document.getElementById('pickup_date');
+  if (pickup && !pickup.value) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    pickup.value = tomorrow.toISOString().split('T')[0];
+    pickup.min = tomorrow.toISOString().split('T')[0];
+  }
+  // Bootstrap tooltips
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+    new bootstrap.Tooltip(el);
+  });
+</script>
+{% endblock %}

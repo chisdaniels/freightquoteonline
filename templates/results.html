@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Freight Quote Results – FreightQuote Online{% endblock %}
+
+{% block content %}
+
+<!-- Results Header -->
+<div class="results-header py-4">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <h4 class="mb-1">
+          <i class="bi bi-geo-alt-fill text-primary me-1"></i>{{ form.origin_zip }}
+          <i class="bi bi-arrow-right mx-2 text-muted"></i>
+          <i class="bi bi-geo-alt text-danger me-1"></i>{{ form.dest_zip }}
+        </h4>
+        <span class="results-meta">
+          {{ form.weight }} lbs &bull;
+          {{ form.length }}&times;{{ form.width }}&times;{{ form.height }} in &bull;
+          Class {{ form.freight_class }} &bull;
+          Pickup: {{ form.pickup_date }}
+        </span>
+      </div>
+      <a href="{{ url_for('index') }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-pencil me-1"></i>Edit Shipment
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4">
+  <div class="row g-4">
+
+    <!-- Sidebar filters -->
+    <div class="col-lg-3">
+      <div class="filter-card">
+        <h6 class="filter-title"><i class="bi bi-funnel me-1"></i>Filter Results</h6>
+
+        <div class="mb-3">
+          <label class="filter-label">Max Transit Days</label>
+          <input type="range" class="form-range" id="transitFilter" min="1" max="10" value="10"
+                 oninput="filterResults()" />
+          <div class="d-flex justify-content-between small text-muted">
+            <span>1 day</span><span id="transitVal">Any</span>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="filter-label">Max Price</label>
+          <input type="range" class="form-range" id="priceFilter" min="100" max="5000" step="50"
+                 value="5000" oninput="filterResults()" />
+          <div class="d-flex justify-content-between small text-muted">
+            <span>$100</span><span id="priceVal">Any</span>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="filter-label">Service Type</label>
+          {% for stype in ['Economy', 'Standard', 'Guaranteed'] %}
+          <div class="form-check">
+            <input class="form-check-input stype-filter" type="checkbox" value="{{ stype }}"
+                   id="stype{{ loop.index }}" checked onchange="filterResults()">
+            <label class="form-check-label small" for="stype{{ loop.index }}">{{ stype }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote results -->
+    <div class="col-lg-9">
+
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <p class="mb-0 text-muted">
+          <span id="resultCount">{{ quotes|length }}</span> rates found
+        </p>
+        <div class="d-flex align-items-center gap-2">
+          <label class="small text-muted mb-0">Sort by:</label>
+          <select class="form-select form-select-sm sort-select" style="width:auto" onchange="sortResults(this.value)">
+            <option value="price">Lowest Price</option>
+            <option value="transit">Fastest Transit</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="quoteList">
+        {% for q in quotes %}
+        <div class="quote-result-card" data-price="{{ q.price }}" data-transit="{{ q.transit_days }}" data-service="{{ q.service_type }}">
+          <div class="row align-items-center g-3">
+
+            <!-- Carrier Info -->
+            <div class="col-md-4">
+              <div class="carrier-name">{{ q.carrier }}</div>
+              <div class="service-badge service-{{ q.service_type|lower }}">{{ q.service_type }}</div>
+              {% if q.guaranteed %}<span class="badge bg-success ms-1">Guaranteed</span>{% endif %}
+            </div>
+
+            <!-- Transit -->
+            <div class="col-md-2 text-center">
+              <div class="transit-days">{{ q.transit_days }}</div>
+              <div class="transit-label">business day{{ 's' if q.transit_days != 1 }}</div>
+            </div>
+
+            <!-- Est. Delivery -->
+            <div class="col-md-3 text-center">
+              <div class="delivery-label">Est. Delivery</div>
+              <div class="delivery-date">{{ q.est_delivery }}</div>
+            </div>
+
+            <!-- Price + CTA -->
+            <div class="col-md-3 text-end">
+              <div class="quote-price">${{ "%.2f"|format(q.price) }}</div>
+              {% if q.savings %}
+              <div class="savings-badge">Save ${{ "%.0f"|format(q.savings) }}</div>
+              {% endif %}
+              <button class="btn btn-primary btn-sm mt-2 w-100" onclick="selectQuote(this)">
+                Select &amp; Book
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Accessorials included -->
+          {% if q.accessorials %}
+          <div class="accessorials-row mt-2">
+            {% for acc in q.accessorials %}
+            <span class="acc-tag"><i class="bi bi-check-circle-fill text-success me-1"></i>{{ acc }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <p class="small text-muted mt-4">
+        <i class="bi bi-info-circle me-1"></i>
+        Rates shown are estimates and may vary based on actual freight inspection. All shipments are insured up to $100,000.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function filterResults() {
+  const maxTransit = parseInt(document.getElementById('transitFilter').value);
+  const maxPrice = parseInt(document.getElementById('priceFilter').value);
+  const stypes = [...document.querySelectorAll('.stype-filter:checked')].map(el => el.value);
+
+  document.getElementById('transitVal').textContent = maxTransit >= 10 ? 'Any' : maxTransit + ' days';
+  document.getElementById('priceVal').textContent = maxPrice >= 5000 ? 'Any' : '$' + maxPrice.toLocaleString();
+
+  let visible = 0;
+  document.querySelectorAll('.quote-result-card').forEach(card => {
+    const price = parseFloat(card.dataset.price);
+    const transit = parseInt(card.dataset.transit);
+    const stype = card.dataset.service;
+    const show = (maxTransit >= 10 || transit <= maxTransit)
+               && (maxPrice >= 5000 || price <= maxPrice)
+               && stypes.includes(stype);
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('resultCount').textContent = visible;
+}
+
+function sortResults(by) {
+  const list = document.getElementById('quoteList');
+  const cards = [...list.querySelectorAll('.quote-result-card')];
+  cards.sort((a, b) => {
+    if (by === 'price') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+    return parseInt(a.dataset.transit) - parseInt(b.dataset.transit);
+  });
+  cards.forEach(c => list.appendChild(c));
+}
+
+function selectQuote(btn) {
+  const card = btn.closest('.quote-result-card');
+  document.querySelectorAll('.quote-result-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  btn.textContent = '✓ Selected';
+  btn.classList.replace('btn-primary', 'btn-success');
+  // Scroll to top so user sees confirmation
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+{% endblock %}
